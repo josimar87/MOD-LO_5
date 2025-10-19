@@ -1,0 +1,200 @@
+{
+  "metadata": {
+    "kernelspec": {
+      "name": "xpython",
+      "display_name": "Python 3.13 (XPython)",
+      "language": "python"
+    },
+    "language_info": {
+      "file_extension": ".py",
+      "mimetype": "text/x-python",
+      "name": "python",
+      "version": "3.13.1"
+    }
+  },
+  "nbformat_minor": 5,
+  "nbformat": 4,
+  "cells": [
+    {
+      "id": "e3811379-68e7-41a2-8e5c-07bd58b4d4bd",
+      "cell_type": "markdown",
+      "source": "#Q1",
+      "metadata": {}
+    },
+    {
+      "id": "dfbf35a0-c795-4f9f-bcb1-5d7afaec4502",
+      "cell_type": "code",
+      "source": "def fatorial(n):\n    if n < 0:\n        return \"Erro: Fatorial não é definido para números negativos.\"\n    fat = 1\n    for i in range(1, n + 1):\n        fat *= i\n    return fat\n\n# Programa principal\nn = int(input(\"Digite um número inteiro não negativo: \"))\nprint(f\"O fatorial de {n} é: {fatorial(n)}\")",
+      "metadata": {
+        "trusted": true
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdin",
+          "text": "Digite um número inteiro não negativo:  2\n"
+        },
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": "O fatorial de 2 é: 2\n"
+        }
+      ],
+      "execution_count": 1
+    },
+    {
+      "id": "c4e8c07e-cf52-4ee3-b2b9-843504776af4",
+      "cell_type": "markdown",
+      "source": "#Q2",
+      "metadata": {}
+    },
+    {
+      "id": "28a966a2-6205-47c7-a290-361a7b3efd34",
+      "cell_type": "code",
+      "source": "# função soma_quadrados()\ndef soma_quadrados(a, b):\n    return a**2 + b**2\n\n# programa principal\nnum1 = float(input(\"Digite o primeiro número: \"))\nnum2 = float(input(\"Digite o segundo número: \"))\n\nresultado = soma_quadrados(num1, num2)\nprint(f\"A soma dos quadrados de {num1} e {num2} é: {resultado}\")\n",
+      "metadata": {
+        "trusted": true
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdin",
+          "text": "Digite o primeiro número:  2\nDigite o segundo número:  2\n"
+        },
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": "A soma dos quadrados de 2.0 e 2.0 é: 8.0\n"
+        }
+      ],
+      "execution_count": 2
+    },
+    {
+      "id": "7a7e0e80-bab9-4ea0-ae68-26062900a3c7",
+      "cell_type": "markdown",
+      "source": "#Q3",
+      "metadata": {}
+    },
+    {
+      "id": "4b8294dc-b895-445f-a7ad-b9afc5852809",
+      "cell_type": "code",
+      "source": "# função soma_digitos()\ndef soma_digitos(n):\n    soma = 0\n    while n > 0:\n        soma += n % 10\n        n = n // 10\n    return soma\n\n# programa principal\nnum = int(input(\"Digite um número: \"))\nprint(f\"A soma dos dígitos de {num} é: {soma_digitos(num)}\")\n",
+      "metadata": {
+        "trusted": true
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdin",
+          "text": "Digite um número:  2\n"
+        },
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": "A soma dos dígitos de 2 é: 2\n"
+        }
+      ],
+      "execution_count": 3
+    },
+    {
+      "id": "5939ba7c-4287-4492-afcf-ea18cd33da02",
+      "cell_type": "markdown",
+      "source": "#Q4",
+      "metadata": {}
+    },
+    {
+      "id": "d7937c6c-c384-4738-8c7a-39ca4e19aafb",
+      "cell_type": "code",
+      "source": "\n# funções inverteValor() e verificaInverso()\ndef inverteValor(n):\n    valorInvertido = 0\n    while n > 0:\n        valorInvertido = valorInvertido * 10 + n % 10\n        n = n // 10\n    return valorInvertido\n\ndef verificaInverso(original, invertido):\n    return (original % 2 == 0 and invertido % 2 == 0) or (original % 2 != 0 and invertido % 2 != 0)\n\n# programa principal\nnum = int(input(\"Digite um número: \"))\nvalorInvertido = inverteValor(num)\nprint(f\"Valor invertido: {valorInvertido}\")\nprint(f\"Verificação de paridade: {verificaInverso(num, valorInvertido)}\")\n",
+      "metadata": {
+        "trusted": true
+      },
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "25edd417-fe7b-4a18-a660-632e92531427",
+      "cell_type": "markdown",
+      "source": "#Q5",
+      "metadata": {}
+    },
+    {
+      "id": "2c9eb349-9527-41d0-84a5-3a1e411a0571",
+      "cell_type": "code",
+      "source": "import math\n\n# Função para calcular o perímetro do triângulo\ndef calcula_perimetro_triangulo(a, b, c):\n    return a + b + c\n\n# Função para calcular o perímetro do círculo\ndef calcula_perimetro_circulo(r):\n    return 2 * math.pi * r\n\n# Função para calcular o perímetro do retângulo\ndef calcula_perimetro_retangulo(lado1, lado2=None):\n    if lado2 is None or lado2 == 0:\n        return 4 * lado1\n    else:\n        return 2 * lado1 + 2 * lado2\n\n# Programa principal\nwhile True:\n    print(\"\\n1 - Calcular perímetro triângulo\")\n    print(\"2 - Calcular perímetro círculo\")\n    print(\"3 - Calcular perímetro retângulo\")\n    print(\"4 - Sair\")\n    \n    opcao = input(\"Opção: \")\n    \n    if opcao == \"1\":\n        a = int(input(\"Digite o primeiro lado do triângulo: \"))\n        b = int(input(\"Digite o segundo lado do triângulo: \"))\n        c = int(input(\"Digite o terceiro lado do triângulo: \"))\n        print(f\"O perímetro é: {calcula_perimetro_triangulo(a, b, c)}\")\n    elif opcao == \"2\":\n        r = int(input(\"Digite o raio do círculo: \"))\n        print(f\"O perímetro é: {calcula_perimetro_circulo(r)}\")\n    elif opcao == \"3\":\n        lado1 = int(input(\"Digite o primeiro lado do retângulo: \"))\n        lado2 = input(\"Digite o segundo lado do retângulo (0 para quadrado): \")\n        if lado2 == \"0\" or lado2 == \"\":\n            lado2 = None\n        else:\n            lado2 = int(lado2)\n        print(f\"O perímetro é: {calcula_perimetro_retangulo(lado1, lado2)}\")\n    elif opcao == \"4\":\n        break\n    else:\n        print(\"Opção inválida. Tente novamente.\")",
+      "metadata": {
+        "trusted": true
+      },
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "987458a5-ca2f-4142-b4c3-251e41a720f5",
+      "cell_type": "markdown",
+      "source": "#Q6",
+      "metadata": {}
+    },
+    {
+      "id": "5e65fcfb-413b-4102-a16d-dba7f1a4d68d",
+      "cell_type": "code",
+      "source": "# Função lambda para verificar se um número é par ou ímpar\nverifica_paridade = lambda x: \"par\" if x % 2 == 0 else \"ímpar\"\n\n# Programa principal\nwhile True:\n    num = input(\"Digite os valores que deseja verificar a paridade (digite 0 para finalizar a entrada de dados): \")\n    valores = num.split()\n    \n    for valor in valores:\n        valor = int(valor)\n        if valor == 0:\n            exit()\n        else:\n            print(f\"{valor} {verifica_paridade(valor)}\")",
+      "metadata": {
+        "trusted": true
+      },
+      "outputs": [],
+      "execution_count": null
+    },
+    {
+      "id": "effa19b4-751c-41ad-9225-9ad322ce3cd5",
+      "cell_type": "markdown",
+      "source": "#Q7",
+      "metadata": {}
+    },
+    {
+      "id": "babb9899-ab03-40c6-b360-09bcabc1db43",
+      "cell_type": "code",
+      "source": "# Função lambda para encontrar o maior ou menor valor\nencontra_valor = lambda valores, opcao: max(valores) if opcao == \"1\" else min(valores)\n\n# Programa principal\nprint(\"Opções:\")\nprint(\"(1) maior\")\nprint(\"(2) menor\")\n\nopcao = input(\"Opção: \")\n\nwhile opcao not in [\"1\", \"2\"]:\n    opcao = input(\"Opção inválida. Por favor, escolha 1 para maior ou 2 para menor: \")\n\nvalores = []\n\nprint(\"Digite os valores de entrada. Digite 0 para finalizar a entrada de valores.\")\n\nwhile True:\n    try:\n        valor = float(input())\n        if valor == 0:\n            break\n        valores.append(valor)\n    except ValueError:\n        print(\"Valor inválido. Por favor, digite um número.\")\n\nif valores:\n    if opcao == \"1\":\n        print(f\"O maior valor é: {encontra_valor(valores, opcao)}\")\n    else:\n        print(f\"O menor valor é: {encontra_valor(valores, opcao)}\")\nelse:\n    print(\"Nenhum valor foi digitado.\")",
+      "metadata": {
+        "trusted": true
+      },
+      "outputs": [
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": "Opções:\n(1) maior\n(2) menor\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdin",
+          "text": "Opção:  10\nOpção inválida. Por favor, escolha 1 para maior ou 2 para menor:  2\n"
+        },
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": "Digite os valores de entrada. Digite 0 para finalizar a entrada de valores.\n"
+        },
+        {
+          "output_type": "stream",
+          "name": "stdin",
+          "text": " S\n"
+        },
+        {
+          "name": "stdout",
+          "output_type": "stream",
+          "text": "Valor inválido. Por favor, digite um número.\n"
+        }
+      ],
+      "execution_count": null
+    },
+    {
+      "id": "56a1536a-e6f4-45bf-86a6-91d85ed5c175",
+      "cell_type": "code",
+      "source": "",
+      "metadata": {
+        "trusted": true
+      },
+      "outputs": [],
+      "execution_count": null
+    }
+  ]
+}
